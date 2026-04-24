@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Mobile_MyNotion.ViewModels"
+             x:Class="Mobile_MyNotion.Views.NoteDetailPage"
+             x:DataType="vm:NoteDetailViewModel"
+             Title=""
+             BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="🗑"
+                     Command="{Binding DeleteCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,1,*"
+          Padding="20,12,20,16">
+
+        <Entry Grid.Row="0"
+               Text="{Binding Title}"
+               Placeholder="Título"
+               FontSize="22"
+               FontAttributes="Bold"
+               BackgroundColor="Transparent"
+               ClearButtonVisibility="Never"
+               ReturnType="Next"
+               PlaceholderColor="{AppThemeBinding Light=#CCCCCC, Dark=#555555}"
+               TextColor="{AppThemeBinding Light=#1A1A1A, Dark=#F0F0F0}" />
+
+        <BoxView Grid.Row="1"
+                 Margin="0,4"
+                 BackgroundColor="{AppThemeBinding Light=#EEEEEE, Dark=#2A2A2A}" />
+
+        <Grid Grid.Row="2">
+            <GraphicsView x:Name="LinesView"
+                          VerticalOptions="Fill"
+                          HorizontalOptions="Fill" />
+            <Editor Text="{Binding Content}"
+                    Placeholder="Começa a escrever..."
+                    FontSize="15"
+                    BackgroundColor="Transparent"
+                    VerticalOptions="Fill"
+                    PlaceholderColor="{AppThemeBinding Light=#CCCCCC, Dark=#555555}"
+                    TextColor="{AppThemeBinding Light=#333333, Dark=#E0E0E0}" />
+        </Grid>
+    </Grid>
+</ContentPage>
