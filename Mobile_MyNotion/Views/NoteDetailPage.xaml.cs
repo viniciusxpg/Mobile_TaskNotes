@@ -6,12 +6,29 @@ namespace Mobile_MyNotion.Views;
 public partial class NoteDetailPage : ContentPage
 {
     private readonly LinedPaperDrawable _linesDrawable = new();
+    private bool _linesMeasured = false;
 
     public NoteDetailPage(NoteDetailViewModel vm)
     {
         InitializeComponent();
         BindingContext = vm;
         LinesView.Drawable = _linesDrawable;
+    }
+
+    protected override void OnSizeAllocated(double width, double height)
+    {
+        base.OnSizeAllocated(width, height);
+
+        // Read the real line height from the probe Label once layout is ready
+        if (!_linesMeasured && LineProbe.Height > 0)
+        {
+            _linesMeasured = true;
+            var lineH = (float)LineProbe.Height;
+            _linesDrawable.LineH = lineH;
+            // TopOffset: Editor's internal top padding (~3dp) + one line height
+            _linesDrawable.TopOffset = lineH + 3f;
+            LinesView.Invalidate();
+        }
     }
 
     protected override void OnAppearing()

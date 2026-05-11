@@ -19,10 +19,13 @@ public static class MauiProgram
             });
 
         builder.Services.AddSingleton<NoteService>();
+        builder.Services.AddSingleton<TaskListService>();
         builder.Services.AddTransient<NotesViewModel>();
         builder.Services.AddTransient<NoteDetailViewModel>();
+        builder.Services.AddTransient<TaskListDetailViewModel>();
         builder.Services.AddTransient<NotesPage>();
         builder.Services.AddTransient<NoteDetailPage>();
+        builder.Services.AddTransient<TaskListDetailPage>();
 
 #if DEBUG
         builder.Logging.AddDebug();

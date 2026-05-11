@@ -7,16 +7,22 @@ using Mobile_MyNotion.Views;
 
 namespace Mobile_MyNotion.ViewModels;
 
-public partial class NotesViewModel(NoteService noteService) : ObservableObject
+public partial class NotesViewModel(NoteService noteService, TaskListService taskListService) : ObservableObject
 {
     [ObservableProperty]
-    private ObservableCollection<Note> _notes = [];
+    private ObservableCollection<NoteListItem> _items = [];
 
     [RelayCommand]
     private async Task LoadNotesAsync()
     {
-        var list = await noteService.GetAllAsync();
-        Notes = new ObservableCollection<Note>(list);
+        var notes = await noteService.GetAllAsync();
+        var taskLists = await taskListService.GetAllAsync();
+
+        var all = notes.Select(NoteListItem.FromNote)
+            .Concat(taskLists.Select(NoteListItem.FromTaskList))
+            .OrderByDescending(i => i.UpdatedAt);
+
+        Items = new ObservableCollection<NoteListItem>(all);
     }
 
     [RelayCommand]
@@ -24,13 +30,22 @@ public partial class NotesViewModel(NoteService noteService) : ObservableObject
         Shell.Current.GoToAsync(nameof(NoteDetailPage));
 
     [RelayCommand]
-    private Task OpenNoteAsync(Note note) =>
-        Shell.Current.GoToAsync($"{nameof(NoteDetailPage)}?id={note.Id}");
+    private Task NewTaskListAsync() =>
+        Shell.Current.GoToAsync(nameof(TaskListDetailPage));
 
     [RelayCommand]
-    private async Task DeleteNoteAsync(Note note)
+    private Task OpenItemAsync(NoteListItem item) =>
+        item.IsTaskList
+            ? Shell.Current.GoToAsync($"{nameof(TaskListDetailPage)}?id={item.Id}")
+            : Shell.Current.GoToAsync($"{nameof(NoteDetailPage)}?id={item.Id}");
+
+    [RelayCommand]
+    private async Task DeleteItemAsync(NoteListItem item)
     {
-        await noteService.DeleteAsync(note.Id);
-        Notes.Remove(note);
+        if (item.IsTaskList)
+            await taskListService.DeleteAsync(item.Id);
+        else
+            await noteService.DeleteAsync(item.Id);
+        Items.Remove(item);
     }
 }

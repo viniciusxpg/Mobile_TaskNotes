@@ -34,7 +34,15 @@
             <GraphicsView x:Name="LinesView"
                           VerticalOptions="Fill"
                           HorizontalOptions="Fill" />
-            <Editor Text="{Binding Content}"
+            <!-- Invisible probe: MAUI measures its height, giving the real line height -->
+            <Label x:Name="LineProbe"
+                   Text="Ag"
+                   FontSize="15"
+                   Opacity="0"
+                   HorizontalOptions="Start"
+                   VerticalOptions="Start" />
+            <Editor x:Name="ContentEditor"
+                    Text="{Binding Content}"
                     Placeholder="Começa a escrever..."
                     FontSize="15"
                     BackgroundColor="Transparent"

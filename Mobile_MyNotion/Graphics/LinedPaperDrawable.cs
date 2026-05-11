@@ -4,11 +4,11 @@ public class LinedPaperDrawable : IDrawable
 {
     public Color LineColor { get; set; } = Color.FromArgb("#E8E8E8");
 
-    // Should match the Editor's effective line height for FontSize=15
-    public float LineSpacing { get; set; } = 26f;
+    // Measured at runtime from a probe Label with the same FontSize
+    public float LineH { get; set; } = 22f;
 
-    // Vertical offset of the first line, accounting for Editor's internal top padding
-    public float TopOffset { get; set; } = 26f;
+    // First rule position: LineH + Editor's internal top padding
+    public float TopOffset { get; set; } = 27f;
 
     public void Draw(ICanvas canvas, RectF dirtyRect)
     {
@@ -19,7 +19,7 @@ public class LinedPaperDrawable : IDrawable
         while (y <= dirtyRect.Height)
         {
             canvas.DrawLine(dirtyRect.Left, y, dirtyRect.Right, y);
-            y += LineSpacing;
+            y += LineH;
         }
     }
 }
